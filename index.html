@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phiếu Học Tập Tương Tác KHTN 6: Thám Hiểm Thế Giới Virus</title>
+  <!-- Google Fonts: Baloo 2 cho tiêu đề & Quicksand cho nội dung -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Baloo 2"', 'cursive'],
+            sans: ['"Quicksand"', 'sans-serif'],
+          },
+          colors: {
+            mint: {
+              50: '#f0fdf7',
+              100: '#dcfce9',
+              200: '#bbf7d5',
+              300: '#86efb5',
+              400: '#4ade8d',
+              500: '#22c56e',
+              600: '#16a358',
+            },
+            cream: '#fffdf7',
+            peach: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              200: '#fed7aa',
+              400: '#fb923c',
+              500: '#f97316',
+            },
+            lavender: {
+              50: '#faf5ff',
+              100: '#f3e8ff',
+              200: '#e9d5ff',
+              500: '#a855f7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Nền kem pastel ấm áp với họa tiết chấm bi nhẹ nhàng */
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background-color: #fffdf7;
+      background-image:
+        radial-gradient(#bbf7d5 1.6px, transparent 1.6px),
+        radial-gradient(#e9d5ff 1.6px, #fffdf7 1.6px);
+      background-size: 38px 38px;
+      background-position: 0 0, 19px 19px;
+      color: #1e293b;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Baloo 2', cursive;
+    }
+
+    /* Hiệu ứng nổi bồng bềnh cho các hình SVG trang trí */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(4deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+    .animate-float-reverse {
+      animation: floatReverse 6.5s ease-in-out infinite;
+    }
+
+    /* Cảnh báo đồng hồ dưới 2 phút */
+    @keyframes urgentPulse {
+      0%, 100% { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; transform: scale(1); }
+      50% { background-color: #fecaca; border-color: #dc2626; color: #991b1b; transform: scale(1.04); }
+    }
+    .timer-urgent {
+      animation: urgentPulse 0.95s ease-in-out infinite;
+    }
+
+    /* Nút bấm 3D dễ thương */
+    .btn-cute {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+    }
+    .btn-cute:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.14);
+    }
+    .btn-cute:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    /* Thẻ trạm học tập bo tròn mềm mại */
+    .station-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-width: 3px;
+      border-radius: 1.75rem;
+      box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.08), 0 4px 10px -2px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Bức mật thư từ phòng thí nghiệm */
+    .scroll-paper {
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 3px dashed #f59e0b;
+      box-shadow: inset 0 0 22px rgba(245, 158, 11, 0.12);
+    }
+
+    /* Ô chọn từ sổ xuống (<select>) ngay trong dòng mật thư */
+    .blank-select {
+      border: 2.5px solid #f59e0b;
+      background-color: #ffffff;
+      border-radius: 0.85rem;
+      padding: 0.25rem 0.65rem;
+      font-weight: 700;
+      color: #475569;
+      outline: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      max-width: 100%;
+      vertical-align: middle;
+    }
+    .blank-select:focus {
+      border-color: #ec4899;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.25);
+    }
+    .blank-select.has-value {
+      background-color: #f0fdfa;
+      border-color: #14b8a6;
+      color: #0f766e;
+    }
+    .blank-select.is-correct {
+      background-color: #dcfce7;
+      border-color: #16a34a;
+      color: #166534;
+    }
+    .blank-select.is-wrong {
+      background-color: #ffe4e6;
+      border-color: #e11d48;
+      color: #9f1239;
+    }
+
+    /* Khu vực Nối cột SVG */
+    .match-container {
+      position: relative;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .match-svg-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      overflow: visible;
+    }
+    .anchor-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 9999px;
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 0 2px #94a3b8;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      flex-shrink: 0;
+      z-index: 20;
+      touch-action: none;
+    }
+    .anchor-dot:hover, .anchor-dot.selected-dot {
+      transform: scale(1.25);
+      box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.45);
+    }
+
+    /* Khung Thiệp Khen pastel */
+    .certificate-frame {
+      background: linear-gradient(135deg, #fffdf7 0%, #f0fdf7 50%, #fdf2f8 100%);
+      border: 8px double #34d399;
+      box-shadow: 0 20px 45px rgba(16, 185, 129, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Canvas pháo giấy confetti */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* Tối ưu in ấn / Lưu PDF chỉ in duy nhất Thiệp Khen */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #certificatePrintArea, #certificatePrintArea * {
+        visibility: visible !important;
+      }
+      #certificatePrintArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 16px !important;
+        box-shadow: none !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16 relative">
+  <!-- Canvas hiệu ứng pháo giấy -->
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Hình minh họa SVG dễ thương nổi nhẹ ở nền -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 hidden md:block" aria-hidden="true">
+    <!-- Virus mặt cười xanh bạc hà -->
+    <svg class="w-24 h-24 absolute top-32 left-4 opacity-45 animate-float" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="34" fill="#86efac" stroke="#16a34a" stroke-width="4"/>
+      <line x1="60" y1="26" x2="60" y2="10" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="60" cy="8" r="5" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+      <line x1="60" y1="94" x2="60" y2="110" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="60" cy="112" r="5" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+      <line x1="26" y1="60" x2="10" y2="60" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="8" cy="60" r="5" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+      <line x1="94" y1="60" x2="110" y2="60" stroke="#16a34a" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="112" cy="60" r="5" fill="#4ade80" stroke="#16a34a" stroke-width="3"/>
+      <circle cx="48" cy="54" r="4" fill="#1e293b"/>
+      <circle cx="72" cy="54" r="4" fill="#1e293b"/>
+      <path d="M48 68 Q60 78 72 68" stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <circle cx="42" cy="63" r="4" fill="#fda4af" opacity="0.8"/>
+      <circle cx="78" cy="63" r="4" fill="#fda4af" opacity="0.8"/>
+    </svg>
+
+    <!-- Thực khuẩn thể (Phage) tím lavender -->
+    <svg class="w-24 h-28 absolute top-64 right-5 opacity-45 animate-float-reverse" viewBox="0 0 120 140" fill="none">
+      <polygon points="60,12 90,32 90,62 60,80 30,62 30,32" fill="#c084fc" stroke="#7e22ce" stroke-width="4" stroke-linejoin="round"/>
+      <circle cx="50" cy="44" r="3.5" fill="#1e293b"/>
+      <circle cx="70" cy="44" r="3.5" fill="#1e293b"/>
+      <path d="M52 55 Q60 62 68 55" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
+      <rect x="53" y="80" width="14" height="28" rx="4" fill="#e9d5ff" stroke="#7e22ce" stroke-width="3.5"/>
+      <path d="M53 106 L30 128 M53 106 L42 132 M67 106 L90 128 M67 106 L78 132" stroke="#7e22ce" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Kính hiển vi xanh da trời -->
+    <svg class="w-24 h-24 absolute bottom-20 left-6 opacity-40 animate-float" viewBox="0 0 120 120" fill="none">
+      <rect x="25" y="96" width="70" height="12" rx="6" fill="#60a5fa" stroke="#1d4ed8" stroke-width="3.5"/>
+      <path d="M68 96 C90 92 92 52 72 44" stroke="#1d4ed8" stroke-width="7" stroke-linecap="round"/>
+      <rect x="44" y="24" width="18" height="42" rx="6" transform="rotate(-18 44 24)" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3.5"/>
+      <line x1="36" y1="78" x2="72" y2="78" stroke="#1d4ed8" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="72" cy="44" r="6" fill="#fde047" stroke="#1d4ed8" stroke-width="3"/>
+    </svg>
+
+    <!-- Ngôi sao lấp lánh -->
+    <svg class="w-16 h-16 absolute bottom-28 right-8 opacity-45 animate-float-reverse" viewBox="0 0 100 100" fill="none">
+      <path d="M50 8 L61 36 L91 38 L68 57 L75 87 L50 71 L25 87 L32 57 L9 38 L39 36 Z" fill="#fde047" stroke="#f59e0b" stroke-width="4" stroke-linejoin="round"/>
+    </svg>
+  </div>
+
+  <!-- Thanh thông báo nổi (Toast) thay thế alert() -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. THANH CÔNG CỤ CỐ ĐỊNH TRÊN CÙNG (STICKY BAR)                       -->
+  <!-- ===================================================================== -->
+  <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-emerald-200 shadow-md">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Đồng hồ đếm ngược 15:00 + Nút Tạm dừng/Tiếp tục -->
+      <div class="flex items-center gap-2">
+        <div id="timerDisplayBox" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border-2 border-amber-200 bg-amber-50 text-amber-800 font-display font-extrabold text-lg sm:text-xl">
+          <span>⏱️</span>
+          <span id="timerText">15:00</span>
+        </div>
+        <button id="btnToggleTimer" type="button"
+          class="btn-cute bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl">
+          ▶ Bắt đầu
+        </button>
+      </div>
+
+      <!-- Thanh tiến độ 0/20 ý -->
+      <div class="flex-1 min-w-[160px] max-w-xs">
+        <div class="flex justify-between items-center text-xs font-bold text-teal-800 mb-1">
+          <span>📊 Tiến độ hoàn thành</span>
+          <span id="progressText" class="text-emerald-600">0 / 20 ý</span>
+        </div>
+        <div class="w-full h-3 bg-emerald-100 rounded-full overflow-hidden border border-emerald-200">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Nút bật/tắt âm thanh -->
+      <button id="soundToggleBtn" type="button"
+        class="btn-cute bg-lavender-100 hover:bg-lavender-200 text-purple-800 font-bold px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm border-2 border-purple-200">
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel">Âm thanh: Bật</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HEADER TIÊU ĐỀ PHIẾU HỌC TẬP                                          -->
+  <!-- ===================================================================== -->
+  <header class="relative z-20 pt-5 px-3 sm:px-6 max-w-5xl mx-auto">
+    <div class="bg-gradient-to-r from-emerald-400 via-teal-400 to-sky-400 rounded-3xl p-5 sm:p-7 text-white shadow-xl border-4 border-white relative overflow-hidden">
+      <div class="flex flex-col md:flex-row items-center gap-4 text-center md:text-left">
+        <!-- Icon Virus dễ thương -->
+        <div class="w-16 h-16 sm:w-20 sm:h-20 bg-white/25 rounded-2xl flex items-center justify-center backdrop-blur-sm shrink-0 border-2 border-white/50">
+          <svg class="w-14 h-14" viewBox="0 0 120 120" fill="none">
+            <circle cx="60" cy="60" r="32" fill="#fef08a" stroke="#ffffff" stroke-width="5"/>
+            <line x1="60" y1="24" x2="60" y2="10" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <line x1="60" y1="96" x2="60" y2="110" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <line x1="24" y1="60" x2="10" y2="60" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <line x1="96" y1="60" x2="110" y2="60" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="49" cy="55" r="4" fill="#0f766e"/>
+            <circle cx="71" cy="55" r="4" fill="#0f766e"/>
+            <path d="M49 69 Q60 78 71 69" stroke="#0f766e" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="inline-block bg-white/25 text-white text-xs sm:text-sm font-bold px-3 py-1 rounded-full mb-1.5 tracking-wide">
+            🔬 MÔN KHOA HỌC TỰ NHIÊN 6 • LỚP HỌC ĐẢO NGƯỢC
+          </span>
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold leading-tight drop-shadow-sm">
+            PHIẾU HỌC TẬP TƯƠNG TÁC: THÁM HIỂM THẾ GIỚI VIRUS
+          </h1>
+          <p class="text-emerald-50 text-sm sm:text-base mt-1 font-medium">
+            Chinh phục 4 thử thách khoa học • Tổng 10,0 điểm • Nhận ngay Thiệp Khen siêu xinh!
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- NỘI DUNG CHÍNH                                                        -->
+  <!-- ===================================================================== -->
+  <main class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 mt-6 space-y-7">
+
+    <!-- =================================================================== -->
+    <!-- 2. THÔNG TIN HỌC SINH                                               -->
+    <!-- =================================================================== -->
+    <section id="studentInfoSection" class="station-card p-5 sm:p-6 border-teal-200">
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="text-2xl">🎒</span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-teal-700">THÔNG TIN NHÀ THÁM HIỂM NHÍ</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="sm:col-span-2">
+          <label for="studentName" class="block text-sm font-bold text-slate-700 mb-1">
+            👩‍🎓 Họ và tên học sinh <span class="text-rose-500">*</span>
+          </label>
+          <input id="studentName" type="text" placeholder="Ví dụ: Nguyễn Minh Anh"
+            class="w-full px-4 py-2.5 text-sm sm:text-base font-semibold rounded-2xl border-2 border-teal-200 focus:border-teal-500 focus:ring-4 focus:ring-teal-100 focus:outline-none bg-mint-50/50 transition-all" />
+        </div>
+        <div>
+          <label for="studentClass" class="block text-sm font-bold text-slate-700 mb-1">
+            🏫 Lớp <span class="text-rose-500">*</span>
+          </label>
+          <select id="studentClass"
+            class="w-full px-4 py-2.5 text-sm sm:text-base font-semibold rounded-2xl border-2 border-teal-200 focus:border-teal-500 focus:ring-4 focus:ring-teal-100 focus:outline-none bg-mint-50/50 cursor-pointer transition-all">
+            <option value="">-- Chọn lớp --</option>
+            <option value="6/1">6/1</option>
+            <option value="6/2">6/2</option>
+            <option value="6/8">6/8</option>
+            <option value="6A1">6A1</option>
+            <option value="6T2">6T2</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3. TRẠM 0: KHÁM PHÁ BÀI HỌC (VIDEO LMS + SỔ TAY BÍ KÍP)             -->
+    <!-- =================================================================== -->
+    <section class="station-card p-5 sm:p-7 border-sky-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shadow-sm">🎬</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-sky-700">TRẠM 0: KHÁM PHÁ BÀI HỌC</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">Tự học trước ở nhà theo phương pháp Lớp học đảo ngược</p>
+          </div>
+        </div>
+        <span class="bg-sky-100 text-sky-700 text-xs font-bold px-3 py-1 rounded-full">Khởi động</span>
+      </div>
+
+      <!-- Khung chú thích nổi bật về hệ thống LMS -->
+      <div class="mb-5 bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-4 shadow-sm flex items-start gap-3">
+        <span class="text-2xl shrink-0">📌</span>
+        <p class="text-sm sm:text-base font-bold text-amber-900 leading-relaxed">
+          📌 Nhiệm vụ ở nhà: Các em hãy tìm hiểu bài qua video trong hệ thống LMS (hoặc xem trực tiếp video bài giảng bên dưới) để nắm vững kiến thức và trả lời các câu hỏi trong phiếu học tập này nhé!
+        </p>
+      </div>
+
+      <!-- Khung Video 2 duy nhất, căn giữa max-width: 680px, tỷ lệ 16:9 -->
+      <div class="max-w-[680px] mx-auto">
+        <div class="bg-slate-900 rounded-2xl overflow-hidden shadow-lg border-4 border-sky-100">
+          <div class="relative w-full" style="padding-top: 56.25%;">
+            <iframe
+              class="absolute inset-0 w-full h-full"
+              src="https://www.youtube.com/embed/2pObnnHt-rg"
+              title="Bài giảng KHTN 6: Virus trực quan - 6 phút 41 giây"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Tên video & Nút dự phòng mở trực tiếp YouTube -->
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 bg-sky-50 rounded-2xl p-3 border border-sky-200">
+          <p class="text-sm font-bold text-sky-900">
+            🎥 Bài giảng KHTN 6: Virus trực quan (6 phút 41 giây)
+          </p>
+          <a href="https://www.youtube.com/watch?v=2pObnnHt-rg" target="_blank" rel="noopener noreferrer"
+            class="btn-cute inline-flex items-center gap-1.5 bg-rose-500 hover:bg-rose-600 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl">
+            ▶ Mở video trực tiếp trên YouTube ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Accordion: Sổ tay bí kíp siêu tốc về Virus -->
+      <div class="mt-6">
+        <button id="toggleCheatSheetBtn" type="button"
+          class="w-full btn-cute bg-gradient-to-r from-amber-100 to-peach-100 hover:from-amber-200 hover:to-peach-200 text-amber-950 border-2 border-amber-300 rounded-2xl p-3.5 flex items-center justify-between font-bold text-sm sm:text-base">
+          <span class="flex items-center gap-2">
+            <span>📖</span>
+            <span>Sổ tay bí kíp siêu tốc về Virus</span>
+          </span>
+          <span id="cheatSheetArrow" class="text-lg transition-transform duration-200">▼</span>
+        </button>
+
+        <div id="cheatSheetContent" class="hidden mt-3 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4">
+            <h3 class="font-extrabold text-emerald-700 text-base mb-1">1. Hình dạng đa dạng 🚀</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Virus có 3 hình dạng đặc trưng: <strong>dạng xoắn</strong> (virus khảm thuốc lá, virus dại), <strong>dạng hình khối</strong> (virus cúm, COVID-19) và <strong>dạng hỗn hợp</strong> (thực khuẩn thể ký sinh ở vi khuẩn).
+            </p>
+          </div>
+          <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-4">
+            <h3 class="font-extrabold text-purple-700 text-base mb-1">2. Cấu tạo siêu đơn giản 🧬</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Virus <strong>chưa có cấu tạo tế bào</strong>, chỉ gồm 2 phần chính: <strong>lớp vỏ protein</strong> bên ngoài và <strong>phần lõi chứa vật chất di truyền</strong> bên trong. Chúng chỉ nhân lên khi ký sinh trong tế bào <strong>vật chủ</strong>.
+            </p>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
+            <h3 class="font-extrabold text-amber-700 text-base mb-1">3. Vai trò hai mặt ⚖️</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              • <strong>Có ích:</strong> Sản xuất <strong>vaccine</strong> phòng bệnh, làm thuốc trừ sâu sinh học.<br/>
+              • <strong>Gây hại:</strong> Gây bệnh cúm mùa, sốt xuất huyết, COVID-19, bệnh dại, khảm lá cây...
+            </p>
+          </div>
+          <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-4">
+            <h3 class="font-extrabold text-rose-700 text-base mb-1">4. Cách phòng tránh 🛡️</h3>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              Tiêm <strong>vaccine</strong> đúng lịch, rửa tay bằng xà phòng, đeo khẩu trang nơi đông người, diệt muỗi và loăng quăng. Lưu ý: thuốc <strong>kháng sinh</strong> không tiêu diệt được virus!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. PHẦN 1: TRẮC NGHIỆM KHÁM PHÁ (5 CÂU x 0,5Đ = 2,5 ĐIỂM)           -->
+    <!-- =================================================================== -->
+    <section class="station-card p-5 sm:p-7 border-emerald-200">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl">🧪</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-700">PHẦN 1: TRẮC NGHIỆM KHÁM PHÁ</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">Chọn 1 đáp án đúng nhất cho mỗi câu hỏi dưới đây.</p>
+          </div>
+        </div>
+        <span class="bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full">
+          5 câu • 2,5 điểm
+        </span>
+      </div>
+
+      <div id="mcqContainer" class="space-y-4"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. PHẦN 2: GIẢI MÃ MẬT THƯ (5 Ô SỔ XUỐNG <select> x 0,5Đ = 2,5 ĐIỂM)-->
+    <!-- =================================================================== -->
+    <section class="station-card p-5 sm:p-7 border-amber-200">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl">📜</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-amber-700">PHẦN 2: GIẢI MÃ MẬT THƯ PHÒNG THÍ NGHIỆM SIÊU VI</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">Bấm trực tiếp vào từng ô sổ xuống ngay trong đoạn mật thư để chọn từ khóa đúng nhé!</p>
+          </div>
+        </div>
+        <span class="bg-amber-100 text-amber-800 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full">
+          5 ô chọn • 2,5 điểm
+        </span>
+      </div>
+
+      <!-- Bức mật thư tích hợp trực tiếp danh sách sổ xuống (<select>) -->
+      <div class="scroll-paper rounded-3xl p-5 sm:p-7">
+        <p class="font-display font-extrabold text-amber-800 text-lg mb-3">✉️ Mật thư từ Phòng thí nghiệm Siêu vi:</p>
+        <div class="text-base sm:text-lg leading-[2.4] font-semibold text-amber-950">
+          “Gửi các nhà thám hiểm lớp 6! Virus có kích thước siêu nhỏ và chưa có cấu tạo
+          <span class="inline-flex flex-wrap items-center gap-1 mx-1 align-middle">
+            <span class="text-xs font-extrabold bg-amber-500 text-white rounded-full w-5 h-5 inline-flex items-center justify-center">1</span>
+            <select id="blank-0" data-blank-idx="0" class="blank-select text-sm sm:text-base"></select>
+            <span id="blank-hint-0" class="hidden text-xs font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-lg"></span>
+          </span>.
+          Cấu tạo đơn giản của virus gồm phần lõi chứa vật chất di truyền và lớp vỏ
+          <span class="inline-flex flex-wrap items-center gap-1 mx-1 align-middle">
+            <span class="text-xs font-extrabold bg-amber-500 text-white rounded-full w-5 h-5 inline-flex items-center justify-center">2</span>
+            <select id="blank-1" data-blank-idx="1" class="blank-select text-sm sm:text-base"></select>
+            <span id="blank-hint-1" class="hidden text-xs font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-lg"></span>
+          </span>
+          bao bọc bên ngoài. Virus phải sống kí sinh nội bào bắt buộc và chỉ nhân lên được bên trong tế bào
+          <span class="inline-flex flex-wrap items-center gap-1 mx-1 align-middle">
+            <span class="text-xs font-extrabold bg-amber-500 text-white rounded-full w-5 h-5 inline-flex items-center justify-center">3</span>
+            <select id="blank-2" data-blank-idx="2" class="blank-select text-sm sm:text-base"></select>
+            <span id="blank-hint-2" class="hidden text-xs font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-lg"></span>
+          </span>.
+          Trong y học, con người đã ứng dụng virus để sản xuất
+          <span class="inline-flex flex-wrap items-center gap-1 mx-1 align-middle">
+            <span class="text-xs font-extrabold bg-amber-500 text-white rounded-full w-5 h-5 inline-flex items-center justify-center">4</span>
+            <select id="blank-3" data-blank-idx="3" class="blank-select text-sm sm:text-base"></select>
+            <span id="blank-hint-3" class="hidden text-xs font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-lg"></span>
+          </span>
+          giúp phòng ngừa nhiều dịch bệnh nguy hiểm. Trong nông nghiệp, một số virus còn được dùng để chế tạo
+          <span class="inline-flex flex-wrap items-center gap-1 mx-1 align-middle">
+            <span class="text-xs font-extrabold bg-amber-500 text-white rounded-full w-5 h-5 inline-flex items-center justify-center">5</span>
+            <select id="blank-4" data-blank-idx="4" class="blank-select text-sm sm:text-base"></select>
+            <span id="blank-hint-4" class="hidden text-xs font-extrabold bg-emerald-600 text-white px-2 py-0.5 rounded-lg"></span>
+          </span>
+          sinh học an toàn cho môi trường!”
+        </div>
+        <div id="blankFeedback" class="hidden mt-4 pt-3 border-t-2 border-amber-200 space-y-1.5 text-sm"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. PHẦN 3: TRẮC NGHIỆM ĐÚNG / SAI (5 PHÁT BIỂU x 0,5Đ = 2,5 ĐIỂM)   -->
+    <!-- =================================================================== -->
+    <section class="station-card p-5 sm:p-7 border-pink-200">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl">🕵️‍♀️</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-pink-700">PHẦN 3: TRẮC NGHIỆM ĐÚNG / SAI</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">Đọc kỹ từng phát biểu và chọn Đúng hoặc Sai.</p>
+          </div>
+        </div>
+        <span class="bg-pink-100 text-pink-800 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full">
+          5 phát biểu • 2,5 điểm
+        </span>
+      </div>
+
+      <div id="tfContainer" class="space-y-3.5"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. PHẦN 4: NỐI CỘT CÓ ĐƯỜNG NỐI SVG (5 CẶP x 0,5Đ = 2,5 ĐIỂM)       -->
+    <!-- =================================================================== -->
+    <section class="station-card p-5 sm:p-7 border-purple-200">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl">🔗</span>
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-purple-700">PHẦN 4: NỐI CỘT TƯƠNG TÁC (SVG)</h2>
+            <p class="text-xs sm:text-sm text-slate-600 font-medium">
+              <strong>Cách nối:</strong> Bấm 1 mục ở Cột A rồi bấm mục tương ứng ở Cột B, <em>hoặc</em> kéo thả trực tiếp từ chấm tròn bên trái sang bên phải!
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="bg-purple-100 text-purple-800 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full">
+            5 cặp • 2,5 điểm
+          </span>
+          <button id="clearMatchesBtn" type="button"
+            class="btn-cute bg-purple-100 hover:bg-purple-200 text-purple-800 text-xs font-bold px-3 py-1.5 rounded-xl border border-purple-300">
+            🗑️ Xóa tất cả đường nối
+          </button>
+        </div>
+      </div>
+
+      <div id="matchBoard" class="match-container bg-purple-50/50 border-2 border-purple-100 rounded-2xl p-3 sm:p-5">
+        <svg id="matchSvg" class="match-svg-layer"></svg>
+
+        <div class="grid grid-cols-2 gap-6 sm:gap-16 md:gap-24 relative z-20">
+          <div class="space-y-3">
+            <div class="text-center font-extrabold text-purple-700 text-sm sm:text-base bg-purple-100/80 py-1.5 rounded-xl">
+              CỘT A
+            </div>
+            <div id="matchColA" class="space-y-3"></div>
+          </div>
+
+          <div class="space-y-3">
+            <div class="text-center font-extrabold text-teal-700 text-sm sm:text-base bg-teal-100/80 py-1.5 rounded-xl">
+              CỘT B
+            </div>
+            <div id="matchColB" class="space-y-3"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bảng đáp án đúng hiển thị sau khi nộp bài -->
+      <div id="matchFeedback" class="hidden mt-4 p-4 rounded-2xl bg-white border-2 border-purple-200 space-y-1.5 text-sm"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- NÚT NỘP BÀI & LÀM LẠI PHIẾU                                         -->
+    <!-- =================================================================== -->
+    <div class="flex flex-wrap items-center justify-center gap-4 pt-2">
+      <button id="submitBtn" type="button"
+        class="btn-cute bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-display font-extrabold text-xl px-8 py-4 rounded-3xl flex items-center gap-2.5 border-2 border-white">
+        <span>🚀</span>
+        <span>Nộp bài & Nhận Thiệp Khen</span>
+      </button>
+
+      <button id="resetAllBtn" type="button"
+        class="btn-cute bg-white hover:bg-rose-50 text-rose-600 font-display font-bold text-lg px-6 py-4 rounded-3xl flex items-center gap-2 border-2 border-rose-200">
+        <span>🔄</span>
+        <span>Làm lại phiếu</span>
+      </button>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- KẾT QUẢ CHI TIẾT & MẪU THIỆP KHEN DỄ THƯƠNG                         -->
+    <!-- =================================================================== -->
+    <section id="resultSection" class="hidden space-y-6 pt-4">
+      <!-- Bảng điểm 4 phần -->
+      <div class="station-card p-5 sm:p-7 border-emerald-300 bg-gradient-to-b from-white to-emerald-50/50">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-center text-emerald-700 mb-4">
+          🎉 KẾT QUẢ THÁM HIỂM CỦA EM
+        </h2>
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-center">
+          <div class="bg-white rounded-2xl p-3 border-2 border-emerald-100 shadow-sm">
+            <p class="text-xs font-bold text-slate-500">Phần 1: Trắc nghiệm</p>
+            <p id="scoreP1" class="text-2xl font-display font-extrabold text-emerald-600 mt-1">0,0 / 2,5</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border-2 border-amber-100 shadow-sm">
+            <p class="text-xs font-bold text-slate-500">Phần 2: Mật thư</p>
+            <p id="scoreP2" class="text-2xl font-display font-extrabold text-amber-600 mt-1">0,0 / 2,5</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border-2 border-pink-100 shadow-sm">
+            <p class="text-xs font-bold text-slate-500">Phần 3: Đúng / Sai</p>
+            <p id="scoreP3" class="text-2xl font-display font-extrabold text-pink-600 mt-1">0,0 / 2,5</p>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border-2 border-purple-100 shadow-sm">
+            <p class="text-xs font-bold text-slate-500">Phần 4: Nối cột</p>
+            <p id="scoreP4" class="text-2xl font-display font-extrabold text-purple-600 mt-1">0,0 / 2,5</p>
+          </div>
+          <div class="col-span-2 md:col-span-1 bg-gradient-to-br from-emerald-500 to-teal-500 text-white rounded-2xl p-3 shadow-md">
+            <p class="text-xs font-bold text-emerald-100">TỔNG ĐIỂM</p>
+            <p id="scoreTotal" class="text-2xl sm:text-3xl font-display font-extrabold mt-0.5">0,0 / 10,0</p>
+          </div>
+        </div>
+
+        <!-- Trạng thái gửi điểm tự động lên Google Sheets (Apps Script) -->
+        <div id="syncStatusBox" class="hidden mt-4 p-3 rounded-2xl border-2 text-sm font-bold flex flex-wrap items-center justify-center gap-2 text-center">
+          <span id="syncStatusText"></span>
+          <button id="retrySyncBtn" type="button" class="hidden btn-cute bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+            🔄 Gửi lại kết quả
+          </button>
+        </div>
+      </div>
+
+      <!-- MẪU THIỆP KHEN DỄ THƯƠNG -->
+      <div id="certificatePrintArea" class="max-w-3xl mx-auto">
+        <div class="certificate-frame rounded-3xl p-6 sm:p-10 text-center">
+          <div class="absolute top-3 left-4 text-2xl sm:text-3xl opacity-80">✨</div>
+          <div class="absolute top-3 right-4 text-2xl sm:text-3xl opacity-80">🌟</div>
+          <div class="absolute bottom-3 left-5 text-2xl opacity-75">🎈</div>
+          <div class="absolute bottom-3 right-5 text-2xl opacity-75">🎉</div>
+
+          <div id="certBannerTitle" class="inline-block bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-amber-950 font-display font-extrabold text-sm sm:text-base px-6 py-1.5 rounded-full shadow-sm border-2 border-white mb-3">
+            🏆 THƯ KHEN THÀNH TÍCH HỌC TẬP 🏆
+          </div>
+
+          <!-- Huy hiệu SVG dễ thương -->
+          <div class="flex justify-center my-2">
+            <svg class="w-24 h-24 sm:w-28 sm:h-28 drop-shadow-md" viewBox="0 0 140 140" fill="none">
+              <circle cx="70" cy="70" r="60" fill="#fef9c3" stroke="#f59e0b" stroke-width="5" stroke-dasharray="8 6"/>
+              <circle cx="70" cy="70" r="48" fill="#d1fae5" stroke="#10b981" stroke-width="4"/>
+              <path d="M48 45 H92 V68 C92 82 82 91 70 91 C58 91 48 82 48 68 V45 Z" fill="#fbbf24" stroke="#b45309" stroke-width="3.5"/>
+              <path d="M48 52 H38 C36 66 42 74 48 74" stroke="#b45309" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <path d="M92 52 H102 C104 66 98 74 92 74" stroke="#b45309" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+              <rect x="64" y="91" width="12" height="14" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+              <rect x="52" y="103" width="36" height="9" rx="4" fill="#d97706" stroke="#b45309" stroke-width="3"/>
+              <circle cx="62" cy="64" r="3" fill="#78350f"/>
+              <circle cx="78" cy="64" r="3" fill="#78350f"/>
+              <path d="M62 73 Q70 80 78 73" stroke="#78350f" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <p id="certSubGreeting" class="text-sm font-bold text-teal-600 uppercase tracking-wider">Chúc mừng học sinh</p>
+          <h3 id="certStudentName" class="text-3xl sm:text-4xl font-display font-extrabold text-emerald-700 mt-1">
+            Nhà thám hiểm nhí
+          </h3>
+          <p id="certStudentClass" class="text-sm sm:text-base font-bold text-slate-600 mt-0.5">
+            Lớp: 6/1 • Môn Khoa học tự nhiên 6
+          </p>
+
+          <div class="my-4 inline-block bg-gradient-to-r from-pink-500 to-purple-500 text-white font-display font-extrabold text-lg sm:text-xl px-6 py-2 rounded-2xl shadow-md">
+            🎖️ Danh hiệu: <span id="certRankTitle">Xuất sắc</span>
+          </div>
+
+          <!-- Thông số Điểm, Số ý đúng, Thời gian, Ngày -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3 max-w-2xl mx-auto my-4 bg-white/90 rounded-2xl p-3.5 border-2 border-emerald-200">
+            <div>
+              <p class="text-xs font-bold text-slate-500">Tổng điểm</p>
+              <p id="certScore" class="text-lg sm:text-xl font-display font-extrabold text-emerald-600">10,0 / 10,0 điểm</p>
+            </div>
+            <div class="sm:border-l border-emerald-100">
+              <p class="text-xs font-bold text-slate-500">Số ý đúng</p>
+              <p id="certCorrectCount" class="text-lg sm:text-xl font-display font-extrabold text-sky-600">20 / 20</p>
+            </div>
+            <div class="sm:border-l border-emerald-100">
+              <p class="text-xs font-bold text-slate-500">Thời gian</p>
+              <p id="certTime" class="text-lg sm:text-xl font-display font-extrabold text-amber-600">05:20</p>
+            </div>
+            <div class="sm:border-l border-emerald-100">
+              <p class="text-xs font-bold text-slate-500">Ngày làm bài</p>
+              <p id="certDate" class="text-sm sm:text-base font-display font-extrabold text-purple-600 mt-1">--/--/----</p>
+            </div>
+          </div>
+
+          <!-- Lời khen / động viên của giáo viên KHTN 6 -->
+          <p id="certTeacherMsg" class="text-sm sm:text-base italic font-semibold text-slate-700 max-w-xl mx-auto bg-amber-50/90 border border-amber-200 rounded-2xl p-3.5 leading-relaxed">
+            “Cô Hạnh rất tự hào về tinh thần tự học của em!”
+          </p>
+
+          <!-- Chữ ký & Con dấu tròn -->
+          <div class="mt-6 flex flex-col sm:flex-row items-center justify-around gap-4">
+            <div class="text-center">
+              <p class="text-xs font-bold text-slate-500">Giáo viên bộ môn KHTN 6</p>
+              <p class="font-display font-bold text-teal-700 text-lg sm:text-xl mt-1">Cô Chu Thị Hồng Hạnh 💚</p>
+            </div>
+            <div class="w-28 h-28 rounded-full border-4 border-dashed border-rose-400 bg-rose-50/80 flex flex-col items-center justify-center p-2 -rotate-12 shadow-sm">
+              <span class="text-[10px] font-extrabold text-rose-600 leading-tight uppercase">HOÀN THÀNH</span>
+              <span class="text-lg">⭐</span>
+              <span class="text-[9px] font-extrabold text-rose-600 leading-tight uppercase">PHIẾU HỌC TẬP</span>
+              <span class="text-[10px] font-extrabold text-rose-700">KHTN 6</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Nút tiện ích trên Thiệp khen -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-3 mt-5">
+          <button id="downloadPngBtn" type="button"
+            class="btn-cute bg-gradient-to-r from-pink-500 to-rose-500 hover:from-pink-600 hover:to-rose-600 text-white font-bold px-5 py-3 rounded-2xl flex items-center gap-2 text-sm sm:text-base">
+            <span>📸</span>
+            <span>Tải Thiệp Khen (PNG)</span>
+          </button>
+          <button id="printCertBtn" type="button"
+            class="btn-cute bg-sky-500 hover:bg-sky-600 text-white font-bold px-5 py-3 rounded-2xl flex items-center gap-2 text-sm sm:text-base">
+            <span>🖨️</span>
+            <span>In / Lưu PDF</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Canvas ẩn dùng để xuất ảnh Thiệp khen PNG sắc nét -->
+  <canvas id="certExportCanvas" width="1200" height="840" class="hidden"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC, ĐỒNG HỒ, SVG, CHẤM ĐIỂM & XUẤT PNG        -->
+  <!-- ===================================================================== -->
+  <script>
+    /*************************************************************************
+     * 0. CẤU HÌNH KẾT NỐI GOOGLE APPS SCRIPT (ĐÃ GẮN LINK WEB APP CỦA CÔ)
+     *************************************************************************/
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzA21wjoTVPph81DIv0UxvGMihTJ_tRSTr8d8EqBCLbrbZqjaC0CJdLmhvCwvjTSd9M/exec';
+
+    async function sendResultToGoogleSheet(payload) {
+      const box = document.getElementById('syncStatusBox');
+      const textEl = document.getElementById('syncStatusText');
+      const retryBtn = document.getElementById('retrySyncBtn');
+      if (!box || !textEl) return;
+
+      box.className = 'mt-4 p-3 rounded-2xl border-2 border-sky-200 bg-sky-50 text-sky-800 text-sm font-bold flex flex-wrap items-center justify-center gap-2 text-center';
+      textEl.textContent = '⏳ Đang gửi kết quả của em về bảng điểm của cô Chu Thị Hồng Hạnh...';
+      retryBtn.classList.add('hidden');
+
+      try {
+        // Dùng text/plain và redirect: 'follow' để tương thích mượt với Google Apps Script
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        let ok = response.ok;
+        try {
+          const resJson = await response.json();
+          if (resJson && resJson.status === 'error') ok = false;
+        } catch (parseErr) {}
+
+        if (ok) {
+          box.className = 'mt-4 p-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 text-emerald-800 text-sm font-bold flex flex-wrap items-center justify-center gap-2 text-center';
+          textEl.textContent = '✅ Đã lưu điểm thành công vào bảng tổng hợp của cô Chu Thị Hồng Hạnh!';
+          retryBtn.classList.add('hidden');
+        } else {
+          throw new Error('Server response not OK');
+        }
+      } catch (err) {
+        box.className = 'mt-4 p-3 rounded-2xl border-2 border-rose-300 bg-rose-50 text-rose-800 text-sm font-bold flex flex-wrap items-center justify-center gap-2 text-center';
+        textEl.textContent = '⚠️ Chưa gửi được kết quả do kết nối mạng gián đoạn. Em hãy bấm nút Gửi lại nhé!';
+        retryBtn.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('retrySyncBtn').addEventListener('click', () => {
+      if (window.latestSubmissionPayload) {
+        sfx.click();
+        sendResultToGoogleSheet(window.latestSubmissionPayload);
+      }
+    });
+
+    /*************************************************************************
+     * 1. ÂM THANH VUI TAI BẰNG WEB AUDIO API THUẦN
+     *************************************************************************/
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.12, type = 'sine', volume = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(volume, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    const sfx = {
+      click: () => playTone(580, 0.08, 'sine', 0.1),
+      connect: () => { playTone(523, 0.09, 'triangle', 0.12); playTone(784, 0.12, 'triangle', 0.12, 0.07); },
+      success: () => {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, 0.22, 'triangle', 0.14, i * 0.1));
+      },
+      warn: () => playTone(320, 0.18, 'sawtooth', 0.08)
+    };
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('soundLabel').textContent = soundEnabled ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
+      if (soundEnabled) sfx.click();
+    });
+
+    /*************************************************************************
+     * 2. THÔNG BÁO TOAST (KHÔNG DÙNG ALERT)
+     *************************************************************************/
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        info: 'bg-teal-600 text-white border-teal-300',
+        warn: 'bg-amber-500 text-white border-amber-200',
+        success: 'bg-emerald-600 text-white border-emerald-300'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-lg border-2 font-bold text-sm transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(10px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /*************************************************************************
+     * 3. TRẠM 0: SỔ TAY BÍ KÍP (ACCORDION)
+     *************************************************************************/
+    document.getElementById('toggleCheatSheetBtn').addEventListener('click', () => {
+      sfx.click();
+      const content = document.getElementById('cheatSheetContent');
+      const arrow = document.getElementById('cheatSheetArrow');
+      content.classList.toggle('hidden');
+      arrow.style.transform = content.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+    });
+
+    /*************************************************************************
+     * 4. ĐỒNG HỒ ĐẾM NGƯỢC 15:00
+     *************************************************************************/
+    const DEFAULT_SECONDS = 15 * 60;
+    let remainingSeconds = DEFAULT_SECONDS;
+    let timerInterval = null;
+    let isSubmitted = false;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function updateTimerUI() {
+      const box = document.getElementById('timerDisplayBox');
+      const btn = document.getElementById('btnToggleTimer');
+      document.getElementById('timerText').textContent = formatTime(remainingSeconds);
+
+      if (remainingSeconds <= 120 && remainingSeconds > 0) {
+        box.classList.add('timer-urgent');
+      } else {
+        box.classList.remove('timer-urgent');
+      }
+
+      if (timerInterval) {
+        btn.textContent = '⏸ Tạm dừng';
+        btn.className = 'btn-cute bg-amber-400 hover:bg-amber-500 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl';
+      } else {
+        btn.textContent = remainingSeconds === DEFAULT_SECONDS ? '▶ Bắt đầu' : '▶ Tiếp tục';
+        btn.className = 'btn-cute bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl';
+      }
+    }
+
+    function startTimer() {
+      if (timerInterval || isSubmitted) return;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerUI();
+          if (remainingSeconds === 120) {
+            sfx.warn();
+            showToast('⏰ Chỉ còn 2 phút nữa thôi, em kiểm tra lại bài nhé!', 'warn');
+          }
+        } else {
+          pauseTimer();
+          showToast('⌛ Đã hết giờ làm bài! Hệ thống tự động chấm điểm cho em.', 'warn');
+          gradeWorksheet(true);
+        }
+      }, 1000);
+      updateTimerUI();
+    }
+
+    function pauseTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = DEFAULT_SECONDS;
+      updateTimerUI();
+    }
+
+    document.getElementById('btnToggleTimer').addEventListener('click', () => {
+      if (isSubmitted) return;
+      sfx.click();
+      if (timerInterval) {
+        pauseTimer();
+        showToast('⏸ Đã tạm dừng đồng hồ.', 'info');
+      } else {
+        startTimer();
+      }
+    });
+
+    function ensureTimerStarted() {
+      if (!timerInterval && !isSubmitted && remainingSeconds === DEFAULT_SECONDS) {
+        startTimer();
+      }
+    }
+
+    /*************************************************************************
+     * 5. PHẦN 1: TRẮC NGHIỆM KHÁM PHÁ (5 CÂU)
+     *************************************************************************/
+    const mcqData = [
+      {
+        q: 'Câu 1: Cấu tạo đơn giản của virus gồm những thành phần chính nào?',
+        options: [
+          'A. Thành tế bào và chất tế bào',
+          'B. Lớp vỏ protein và phần lõi chứa vật chất di truyền',
+          'C. Màng tế bào, chất tế bào và nhân tế bào',
+          'D. Lục lạp và vỏ gỗ bảo vệ'
+        ],
+        correct: 1,
+        explain: 'Mọi loại virus đều có cấu tạo đơn giản gồm lớp vỏ protein bên ngoài và phần lõi chứa vật chất di truyền bên trong.'
+      },
+      {
+        q: 'Câu 2: Hình dạng của thực khuẩn thể (Phage) và virus khảm thuốc lá lần lượt là gì?',
+        options: [
+          'A. Dạng hỗn hợp và dạng xoắn',
+          'B. Dạng hình khối và dạng hỗn hợp',
+          'C. Dạng xoắn và dạng hình khối',
+          'D. Cả hai đều có dạng hình cầu'
+        ],
+        correct: 0,
+        explain: 'Thực khuẩn thể có dạng hỗn hợp (đầu khối đa diện gắn đuôi), còn virus khảm thuốc lá có dạng xoắn.'
+      },
+      {
+        q: 'Câu 3: Vì sao virus không thể tự nhân lên bên ngoài tế bào vật chủ?',
+        options: [
+          'A. Vì virus có kích thước quá lớn',
+          'B. Vì virus chỉ sống được ở dưới nước',
+          'C. Vì virus chưa có cấu tạo tế bào, phải kí sinh nội bào bắt buộc',
+          'D. Vì virus cần ánh sáng mặt trời để quang hợp'
+        ],
+        correct: 2,
+        explain: 'Virus chưa có cấu tạo tế bào nên không thể tự trao đổi chất hay nhân lên độc lập ngoài tế bào vật chủ.'
+      },
+      {
+        q: 'Câu 4: Ứng dụng có ích nào của virus được sử dụng trong y học và nông nghiệp?',
+        options: [
+          'A. Làm gia vị nấu ăn hằng ngày',
+          'B. Sản xuất vaccine phòng bệnh và chế tạo thuốc trừ sâu sinh học',
+          'C. Làm nguyên liệu sản xuất giấy và gỗ',
+          'D. Làm phân bón hóa học cho cây trồng'
+        ],
+        correct: 1,
+        explain: 'Con người ứng dụng virus có ích để sản xuất vaccine phòng bệnh và chế tạo thuốc trừ sâu sinh học an toàn.'
+      },
+      {
+        q: 'Câu 5: Bệnh nào dưới đây do virus gây ra và biện pháp phòng bệnh chủ động hiệu quả nhất là gì?',
+        options: [
+          'A. Bệnh cúm mùa — tiêm vaccine phòng bệnh đúng lịch',
+          'B. Bệnh đau răng — uống thuốc kháng sinh mỗi tuần',
+          'C. Bệnh cận thị — không bao giờ ra khỏi nhà',
+          'D. Bệnh gãy xương — chỉ ăn nhiều đồ ngọt'
+        ],
+        correct: 0,
+        explain: 'Cúm mùa do virus gây ra, và tiêm vaccine đúng lịch là biện pháp chủ động hiệu quả nhất giúp cơ thể tạo miễn dịch.'
+      }
+    ];
+
+    const mcqAnswers = new Array(mcqData.length).fill(null);
+
+    function renderMCQ() {
+      const container = document.getElementById('mcqContainer');
+      container.innerHTML = '';
+      mcqData.forEach((item, qIdx) => {
+        const card = document.createElement('div');
+        card.className = 'bg-emerald-50/50 border-2 border-emerald-100 rounded-2xl p-4';
+        card.id = `mcq-card-${qIdx}`;
+
+        let optionsHtml = '<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 mt-3">';
+        item.options.forEach((opt, oIdx) => {
+          optionsHtml += `
+            <button type="button" data-q="${qIdx}" data-o="${oIdx}"
+              class="mcq-opt-btn text-left p-3 rounded-xl border-2 border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50 font-semibold text-sm sm:text-base transition-all flex items-start gap-2">
+              <span class="mcq-radio w-5 h-5 rounded-full border-2 border-slate-300 shrink-0 mt-0.5 flex items-center justify-center text-xs"></span>
+              <span>${opt}</span>
+            </button>
+          `;
+        });
+        optionsHtml += '</div>';
+
+        card.innerHTML = `
+          <p class="font-extrabold text-slate-800 text-base sm:text-lg">${item.q}</p>
+          ${optionsHtml}
+          <div id="mcq-fb-${qIdx}" class="hidden mt-3 p-2.5 rounded-xl text-sm font-semibold"></div>
+        `;
+        container.appendChild(card);
+      });
+
+      container.querySelectorAll('.mcq-opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isSubmitted) return;
+          ensureTimerStarted();
+          sfx.click();
+          const qIdx = Number(btn.dataset.q);
+          const oIdx = Number(btn.dataset.o);
+          mcqAnswers[qIdx] = oIdx;
+
+          const card = document.getElementById(`mcq-card-${qIdx}`);
+          card.querySelectorAll('.mcq-opt-btn').forEach((b, idx) => {
+            const radio = b.querySelector('.mcq-radio');
+            if (idx === oIdx) {
+              b.classList.add('border-emerald-500', 'bg-emerald-100', 'text-emerald-900');
+              b.classList.remove('border-slate-200', 'bg-white');
+              radio.classList.add('bg-emerald-500', 'border-emerald-500', 'text-white');
+              radio.textContent = '✓';
+            } else {
+              b.classList.remove('border-emerald-500', 'bg-emerald-100', 'text-emerald-900');
+              b.classList.add('border-slate-200', 'bg-white');
+              radio.classList.remove('bg-emerald-500', 'border-emerald-500', 'text-white');
+              radio.textContent = '';
+            }
+          });
+          updateProgress();
+        });
+      });
+    }
+
+    /*************************************************************************
+     * 6. PHẦN 2: GIẢI MÃ MẬT THƯ VỚI DANH SÁCH SỔ XUỐNG (<select>)
+     *************************************************************************/
+    const selectWordOptions = [
+      'tế bào',
+      'protein',
+      'vật chủ',
+      'vaccine',
+      'thuốc trừ sâu',
+      'vi khuẩn',
+      'chất diệp lục'
+    ];
+    const blankKey = ['tế bào', 'protein', 'vật chủ', 'vaccine', 'thuốc trừ sâu'];
+
+    function initBlankSelects() {
+      for (let i = 0; i < blankKey.length; i++) {
+        const sel = document.getElementById(`blank-${i}`);
+        if (!sel) continue;
+        sel.innerHTML = '<option value="">-- Chọn từ --</option>';
+        selectWordOptions.forEach(word => {
+          const opt = document.createElement('option');
+          opt.value = word;
+          opt.textContent = word;
+          sel.appendChild(opt);
+        });
+        sel.value = '';
+        sel.disabled = false;
+        sel.className = 'blank-select text-sm sm:text-base';
+
+        const hint = document.getElementById(`blank-hint-${i}`);
+        if (hint) {
+          hint.textContent = '';
+          hint.classList.add('hidden');
+        }
+      }
+    }
+
+    document.querySelectorAll('.blank-select').forEach(sel => {
+      sel.addEventListener('change', () => {
+        if (isSubmitted) return;
+        ensureTimerStarted();
+        sfx.click();
+        sel.classList.toggle('has-value', sel.value !== '');
+        updateProgress();
+      });
+    });
+
+    /*************************************************************************
+     * 7. PHẦN 3: THỬ THÁCH ĐÚNG / SAI (5 PHÁT BIỂU)
+     *************************************************************************/
+    const tfData = [
+      {
+        text: '1. Virus có kích thước lớn hơn vi khuẩn.',
+        correct: false,
+        explain: 'Sai! Virus có kích thước siêu nhỏ, nhỏ hơn rất nhiều so với vi khuẩn (chỉ quan sát được dưới kính hiển vi điện tử).'
+      },
+      {
+        text: '2. Thuốc kháng sinh tiêu diệt hiệu quả virus gây cảm cúm.',
+        correct: false,
+        explain: 'Sai! Thuốc kháng sinh chỉ có tác dụng tiêu diệt vi khuẩn, không tiêu diệt được virus.'
+      },
+      {
+        text: '3. Virus có thể gây bệnh ở cả người, động vật và thực vật.',
+        correct: true,
+        explain: 'Đúng! Virus có thể kí sinh và gây bệnh ở người (cúm, sốt xuất huyết), động vật (bệnh dại, cúm gia cầm) và thực vật (khảm lá).'
+      },
+      {
+        text: '4. Bệnh sốt xuất huyết do virus gây ra và truyền qua vật trung gian là muỗi vằn.',
+        correct: true,
+        explain: 'Đúng! Muỗi vằn là vật trung gian truyền virus Dengue gây bệnh sốt xuất huyết.'
+      },
+      {
+        text: '5. Tiêm vaccine phòng bệnh và giữ gìn vệ sinh cá nhân giúp phòng tránh bệnh do virus.',
+        correct: true,
+        explain: 'Đúng! Tiêm vaccine giúp tạo miễn dịch chủ động, kết hợp rửa tay và giữ vệ sinh giúp ngăn chặn virus lây lan.'
+      }
+    ];
+
+    const tfAnswers = new Array(tfData.length).fill(null);
+
+    function renderTF() {
+      const container = document.getElementById('tfContainer');
+      container.innerHTML = '';
+      tfData.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.id = `tf-row-${idx}`;
+        row.className = 'bg-pink-50/50 border-2 border-pink-100 rounded-2xl p-4';
+        row.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="font-bold text-slate-800 text-sm sm:text-base flex-1">${item.text}</p>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" data-tf-idx="${idx}" data-val="true"
+                class="tf-btn btn-cute px-5 py-2 rounded-xl border-2 border-emerald-200 bg-white text-emerald-700 font-extrabold text-sm">
+                ✓ Đúng
+              </button>
+              <button type="button" data-tf-idx="${idx}" data-val="false"
+                class="tf-btn btn-cute px-5 py-2 rounded-xl border-2 border-rose-200 bg-white text-rose-700 font-extrabold text-sm">
+                ✕ Sai
+              </button>
+            </div>
+          </div>
+          <div id="tf-fb-${idx}" class="hidden mt-2.5 p-2.5 rounded-xl text-sm font-semibold"></div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (isSubmitted) return;
+          ensureTimerStarted();
+          sfx.click();
+          const idx = Number(btn.dataset.tfIdx);
+          const val = btn.dataset.val === 'true';
+          tfAnswers[idx] = val;
+
+          const row = document.getElementById(`tf-row-${idx}`);
+          row.querySelectorAll('.tf-btn').forEach(b => {
+            const bVal = b.dataset.val === 'true';
+            if (bVal === val) {
+              b.className = bVal
+                ? 'tf-btn btn-cute px-5 py-2 rounded-xl border-2 border-emerald-600 bg-emerald-500 text-white font-extrabold text-sm'
+                : 'tf-btn btn-cute px-5 py-2 rounded-xl border-2 border-rose-600 bg-rose-500 text-white font-extrabold text-sm';
+            } else {
+              b.className = bVal
+                ? 'tf-btn btn-cute px-5 py-2 rounded-xl border-2 border-emerald-200 bg-white text-emerald-700 font-extrabold text-sm'
+                : 'tf-btn btn-cute px-5 py-2 rounded-xl border-2 border-rose-200 bg-white text-rose-700 font-extrabold text-sm';
+            }
+          });
+          updateProgress();
+        });
+      });
+    }
+
+    /*************************************************************************
+     * 8. PHẦN 4: NỐI CỘT CÓ ĐƯỜNG CONG BEZIER SVG (5 CẶP)
+     *************************************************************************/
+    const matchPairs = [
+      { id: '1', left: '1. Virus khảm thuốc lá', right: 'Dạng xoắn, gây bệnh đốm vàng trên lá cây', color: '#ec4899' },
+      { id: '2', left: '2. Thực khuẩn thể (Phage)', right: 'Dạng hỗn hợp, kí sinh trên vi khuẩn', color: '#8b5cf6' },
+      { id: '3', left: '3. Virus cúm / Corona', right: 'Dạng hình khối, lây truyền chủ yếu qua đường hô hấp', color: '#f59e0b' },
+      { id: '4', left: '4. Virus sốt xuất huyết', right: 'Lây truyền qua vật trung gian là muỗi vằn', color: '#10b981' },
+      { id: '5', left: '5. Tiêm vaccine phòng bệnh', right: 'Giúp cơ thể tạo miễn dịch chống lại virus', color: '#0ea5e9' }
+    ];
+
+    let shuffledRight = [];
+    let userMatches = {};
+    let selectedLeftId = null;
+    let isDragging = false;
+    let dragLeftId = null;
+    let dragPointerPos = { x: 0, y: 0 };
+
+    function renderMatchColumns() {
+      const colA = document.getElementById('matchColA');
+      const colB = document.getElementById('matchColB');
+      colA.innerHTML = '';
+      colB.innerHTML = '';
+
+      shuffledRight = [...matchPairs].sort(() => Math.random() - 0.5);
+
+      matchPairs.forEach(item => {
+        const el = document.createElement('div');
+        el.dataset.leftId = item.id;
+        el.className = 'match-left-item bg-white border-2 border-purple-200 hover:border-purple-400 rounded-2xl p-3 flex items-center justify-between gap-2 cursor-pointer shadow-sm transition-all';
+        el.innerHTML = `
+          <span class="font-bold text-xs sm:text-sm text-slate-800 leading-snug">${item.left}</span>
+          <div class="anchor-dot" data-dot-side="left" data-id="${item.id}" style="background-color: ${item.color}"></div>
+        `;
+        colA.appendChild(el);
+      });
+
+      shuffledRight.forEach((item, idx) => {
+        const letter = String.fromCharCode(65 + idx);
+        const el = document.createElement('div');
+        el.dataset.rightId = item.id;
+        el.className = 'match-right-item bg-white border-2 border-teal-200 hover:border-teal-400 rounded-2xl p-3 flex items-center gap-2 cursor-pointer shadow-sm transition-all';
+        el.innerHTML = `
+          <div class="anchor-dot bg-teal-400" data-dot-side="right" data-id="${item.id}"></div>
+          <span class="font-bold text-xs sm:text-sm text-slate-800 leading-snug">
+            <span class="text-teal-600 font-extrabold">${letter}.</span> ${item.right}
+          </span>
+        `;
+        colB.appendChild(el);
+      });
+
+      attachMatchEvents();
+      requestAnimationFrame(drawMatchLines);
+    }
+
+    function attachMatchEvents() {
+      const board = document.getElementById('matchBoard');
+
+      board.querySelectorAll('.match-left-item').forEach(el => {
+        el.addEventListener('click', () => {
+          if (isSubmitted) return;
+          ensureTimerStarted();
+          sfx.click();
+          const lid = el.dataset.leftId;
+          selectedLeftId = (selectedLeftId === lid) ? null : lid;
+          highlightSelectedLeft();
+        });
+      });
+
+      board.querySelectorAll('.match-right-item').forEach(el => {
+        el.addEventListener('click', () => {
+          if (isSubmitted) return;
+          ensureTimerStarted();
+          const rid = el.dataset.rightId;
+          if (selectedLeftId) {
+            connectPair(selectedLeftId, rid);
+            selectedLeftId = null;
+            highlightSelectedLeft();
+          } else {
+            showToast('💡 Em hãy chọn 1 mục ở Cột A trước rồi bấm sang Cột B nhé!', 'info');
+          }
+        });
+      });
+
+      board.querySelectorAll('[data-dot-side="left"]').forEach(dot => {
+        dot.addEventListener('pointerdown', (e) => {
+          if (isSubmitted) return;
+          e.stopPropagation();
+          ensureTimerStarted();
+          isDragging = true;
+          dragLeftId = dot.dataset.id;
+          selectedLeftId = dragLeftId;
+          highlightSelectedLeft();
+
+          const rect = board.getBoundingClientRect();
+          dragPointerPos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+          drawMatchLines();
+        });
+      });
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isDragging) return;
+      const board = document.getElementById('matchBoard');
+      const rect = board.getBoundingClientRect();
+      dragPointerPos = { x: e.clientX - rect.left, y: e.clientY - rect.top };
+      drawMatchLines();
+    });
+
+    window.addEventListener('pointerup', (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      const elUnder = document.elementFromPoint(e.clientX, e.clientY);
+      const rightItem = elUnder ? elUnder.closest('.match-right-item') : null;
+      if (rightItem && dragLeftId) {
+        connectPair(dragLeftId, rightItem.dataset.rightId);
+        selectedLeftId = null;
+        highlightSelectedLeft();
+      }
+      dragLeftId = null;
+      drawMatchLines();
+    });
+
+    function connectPair(leftId, rightId) {
+      Object.keys(userMatches).forEach(k => {
+        if (userMatches[k] === rightId) delete userMatches[k];
+      });
+      userMatches[leftId] = rightId;
+      sfx.connect();
+      drawMatchLines();
+      updateProgress();
+    }
+
+    function highlightSelectedLeft() {
+      document.querySelectorAll('.match-left-item').forEach(el => {
+        const isSel = el.dataset.leftId === selectedLeftId;
+        el.classList.toggle('ring-4', isSel);
+        el.classList.toggle('ring-purple-300', isSel);
+        el.classList.toggle('bg-purple-50', isSel);
+      });
+    }
+
+    function getDotCenter(side, id) {
+      const board = document.getElementById('matchBoard');
+      const dot = board.querySelector(`[data-dot-side="${side}"][data-id="${id}"]`);
+      if (!dot) return null;
+      const bRect = board.getBoundingClientRect();
+      const dRect = dot.getBoundingClientRect();
+      return {
+        x: dRect.left - bRect.left + dRect.width / 2,
+        y: dRect.top - bRect.top + dRect.height / 2
+      };
+    }
+
+    function drawMatchLines() {
+      const svg = document.getElementById('matchSvg');
+      svg.innerHTML = '';
+
+      Object.entries(userMatches).forEach(([leftId, rightId]) => {
+        const p1 = getDotCenter('left', leftId);
+        const p2 = getDotCenter('right', rightId);
+        if (!p1 || !p2) return;
+
+        const pairInfo = matchPairs.find(p => p.id === leftId);
+        let strokeColor = pairInfo ? pairInfo.color : '#8b5cf6';
+        let dashArray = '';
+        let strokeWidth = 4;
+
+        if (isSubmitted) {
+          if (leftId === rightId) {
+            strokeColor = '#16a34a';
+            strokeWidth = 5;
+          } else {
+            strokeColor = '#ef4444';
+            dashArray = '8 6';
+            strokeWidth = 4;
+          }
+        }
+
+        const dx = Math.abs(p2.x - p1.x) * 0.48;
+        const pathData = `M ${p1.x} ${p1.y} C ${p1.x + dx} ${p1.y}, ${p2.x - dx} ${p2.y}, ${p2.x} ${p2.y}`;
+
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', pathData);
+        path.setAttribute('fill', 'none');
+        path.setAttribute('stroke', strokeColor);
+        path.setAttribute('stroke-width', strokeWidth);
+        path.setAttribute('stroke-linecap', 'round');
+        if (dashArray) path.setAttribute('stroke-dasharray', dashArray);
+        svg.appendChild(path);
+      });
+
+      if (isDragging && dragLeftId) {
+        const p1 = getDotCenter('left', dragLeftId);
+        if (p1) {
+          const p2 = dragPointerPos;
+          const dx = Math.abs(p2.x - p1.x) * 0.45;
+          const pathData = `M ${p1.x} ${p1.y} C ${p1.x + dx} ${p1.y}, ${p2.x - dx} ${p2.y}, ${p2.x} ${p2.y}`;
+          const preview = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          preview.setAttribute('d', pathData);
+          preview.setAttribute('fill', 'none');
+          preview.setAttribute('stroke', '#a855f7');
+          preview.setAttribute('stroke-width', '3.5');
+          preview.setAttribute('stroke-dasharray', '6 6');
+          svg.appendChild(preview);
+        }
+      }
+    }
+
+    document.getElementById('clearMatchesBtn').addEventListener('click', () => {
+      if (isSubmitted) return;
+      sfx.click();
+      userMatches = {};
+      selectedLeftId = null;
+      highlightSelectedLeft();
+      drawMatchLines();
+      updateProgress();
+    });
+
+    const resizeObserver = new ResizeObserver(() => drawMatchLines());
+    resizeObserver.observe(document.getElementById('matchBoard'));
+    window.addEventListener('resize', drawMatchLines);
+
+    /*************************************************************************
+     * 9. THANH TIẾN ĐỘ (0 / 20 Ý)
+     *************************************************************************/
+    function updateProgress() {
+      let done = 0;
+      done += mcqAnswers.filter(a => a !== null).length;
+      for (let i = 0; i < 5; i++) {
+        if (document.getElementById(`blank-${i}`).value.trim() !== '') done++;
+      }
+      done += tfAnswers.filter(a => a !== null).length;
+      done += Object.keys(userMatches).length;
+
+      const percent = Math.round((done / 20) * 100);
+      document.getElementById('progressText').textContent = `${done} / 20 ý`;
+      document.getElementById('progressBar').style.width = `${percent}%`;
+    }
+
+    /*************************************************************************
+     * 10. CHẤM ĐIỂM & HIỂN THỊ THIỆP KHEN
+     *************************************************************************/
+    function formatScoreVN(num) {
+      return num.toFixed(1).replace('.', ',');
+    }
+
+    function gradeWorksheet(autoSubmitted = false) {
+      if (isSubmitted) return;
+      isSubmitted = true;
+      pauseTimer();
+
+      let s1 = 0, s2 = 0, s3 = 0, s4 = 0;
+      let correctCount = 0;
+
+      // Phần 1
+      mcqData.forEach((item, qIdx) => {
+        const userAns = mcqAnswers[qIdx];
+        const fb = document.getElementById(`mcq-fb-${qIdx}`);
+        fb.classList.remove('hidden');
+        if (userAns === item.correct) {
+          s1 += 0.5;
+          correctCount++;
+          fb.className = 'mt-3 p-2.5 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-800';
+          fb.innerHTML = `✅ <strong>Chính xác (+0,5đ)!</strong> ${item.explain}`;
+        } else {
+          fb.className = 'mt-3 p-2.5 rounded-xl text-sm font-semibold bg-rose-100 text-rose-800';
+          fb.innerHTML = `❌ <strong>Chưa đúng!</strong> Đáp án đúng là <strong>${item.options[item.correct]}</strong>. ${item.explain}`;
+        }
+      });
+
+      // Phần 2: Chấm điểm 5 ô sổ xuống (<select>)
+      const blankFb = document.getElementById('blankFeedback');
+      blankFb.classList.remove('hidden');
+      blankFb.innerHTML = '<p class="font-extrabold text-amber-900">🔎 Kết quả giải mã mật thư:</p>';
+      blankKey.forEach((correctWord, idx) => {
+        const sel = document.getElementById(`blank-${idx}`);
+        const hint = document.getElementById(`blank-hint-${idx}`);
+        sel.disabled = true;
+        sel.classList.remove('has-value');
+        const val = sel.value;
+
+        if (val === correctWord) {
+          s2 += 0.5;
+          correctCount++;
+          sel.classList.add('is-correct');
+          blankFb.innerHTML += `<p class="text-emerald-700 font-bold">✅ Ô (${idx + 1}): "${val}" — Chính xác (+0,5đ)!</p>`;
+        } else {
+          sel.classList.add('is-wrong');
+          if (hint) {
+            hint.textContent = `→ ${correctWord}`;
+            hint.classList.remove('hidden');
+          }
+          blankFb.innerHTML += `<p class="text-rose-700 font-bold">❌ Ô (${idx + 1}): Em chọn "${val || '(chưa chọn)'}" → Đáp án đúng: <span class="underline">${correctWord}</span></p>`;
+        }
+      });
+
+      // Phần 3
+      tfData.forEach((item, idx) => {
+        const userVal = tfAnswers[idx];
+        const fb = document.getElementById(`tf-fb-${idx}`);
+        fb.classList.remove('hidden');
+        if (userVal === item.correct) {
+          s3 += 0.5;
+          correctCount++;
+          fb.className = 'mt-2.5 p-2.5 rounded-xl text-sm font-semibold bg-emerald-100 text-emerald-800';
+          fb.innerHTML = `✅ <strong>Chính xác (+0,5đ)!</strong> ${item.explain}`;
+        } else {
+          fb.className = 'mt-2.5 p-2.5 rounded-xl text-sm font-semibold bg-rose-100 text-rose-800';
+          fb.innerHTML = `❌ <strong>Chưa đúng!</strong> ${item.explain}`;
+        }
+      });
+
+      // Phần 4
+      const matchFb = document.getElementById('matchFeedback');
+      matchFb.classList.remove('hidden');
+      matchFb.innerHTML = '<p class="font-extrabold text-purple-800 mb-1">🔗 Bảng đáp án đúng phần Nối cột:</p>';
+      matchPairs.forEach(pair => {
+        if (userMatches[pair.id] === pair.id) {
+          s4 += 0.5;
+          correctCount++;
+          matchFb.innerHTML += `<p class="text-emerald-700 font-bold">✅ ${pair.left} ↔ ${pair.right} (+0,5đ)</p>`;
+        } else {
+          matchFb.innerHTML += `<p class="text-rose-700 font-bold">❌ ${pair.left} → Đáp án đúng: <span class="underline">${pair.right}</span></p>`;
+        }
+      });
+      drawMatchLines();
+
+      // Tổng điểm
+      const total = s1 + s2 + s3 + s4;
+      document.getElementById('scoreP1').textContent = `${formatScoreVN(s1)} / 2,5`;
+      document.getElementById('scoreP2').textContent = `${formatScoreVN(s2)} / 2,5`;
+      document.getElementById('scoreP3').textContent = `${formatScoreVN(s3)} / 2,5`;
+      document.getElementById('scoreP4').textContent = `${formatScoreVN(s4)} / 2,5`;
+      document.getElementById('scoreTotal').textContent = `${formatScoreVN(total)} / 10,0`;
+
+      // Dữ liệu Thiệp Khen
+      const studentName = document.getElementById('studentName').value.trim() || 'Nhà thám hiểm nhí';
+      const studentClass = document.getElementById('studentClass').value || '6...';
+      const elapsedSec = Math.max(1, DEFAULT_SECONDS - remainingSeconds);
+      const timeStr = formatTime(elapsedSec);
+      const today = new Date();
+      const dateStr = `${String(today.getDate()).padStart(2, '0')}/${String(today.getMonth() + 1).padStart(2, '0')}/${today.getFullYear()}`;
+
+      let bannerTitle = '';
+      let subGreeting = '';
+      let rankTitle = '';
+      let teacherMsg = '';
+      if (total >= 9) {
+        bannerTitle = '🏆 THƯ KHEN THÀNH TÍCH HỌC TẬP 🏆';
+        subGreeting = 'Chúc mừng học sinh';
+        rankTitle = 'Nhà Virus Học Nhí Xuất Sắc';
+        teacherMsg = '“Xuất sắc tuyệt đối! Em đã tự học rất chủ động và nắm trọn vẹn kiến thức về thế giới Virus. Cô Hạnh rất tự hào về em, cứ tiếp tục phát huy tinh thần này nhé!”';
+      } else if (total >= 7.5) {
+        bannerTitle = '🏆 THƯ KHEN THÀNH TÍCH HỌC TẬP 🏆';
+        subGreeting = 'Chúc mừng học sinh';
+        rankTitle = 'Thám Hiểm Vi Sinh Tài Ba';
+        teacherMsg = '“Rất giỏi luôn! Em đã chuẩn bị bài trước ở nhà cực kỳ chu đáo. Hãy xem lại một vài câu còn nhầm để buổi học trên lớp thật bùng nổ cùng cô Hạnh nhé!”';
+      } else if (total >= 5) {
+        bannerTitle = '🌟 THƯ KHEN TINH THẦN TỰ HỌC 🌟';
+        subGreeting = 'Khen ngợi sự cố gắng của em';
+        rankTitle = 'Chiến Binh Khoa Học Chăm Chỉ';
+        teacherMsg = '“Cô Hạnh khen ngợi tinh thần tự học của em! Em đã nắm được các kiến thức cơ bản rồi đấy. Hãy mở lại Sổ tay bí kíp và xem kỹ video LMS thêm một lần nữa để đạt điểm thật cao nhé!”';
+      } else {
+        bannerTitle = '💌 THƯ ĐỘNG VIÊN TỪ CÔ HẠNH 💌';
+        subGreeting = 'Gửi lời động viên ấm áp tới em';
+        rankTitle = 'Nhà Khám Phá Kiên Trì';
+        teacherMsg = '“Không sao đâu em nhé, vạn sự khởi đầu nan! Quan trọng là em đã rất cố gắng hoàn thành phiếu. Cô Hạnh luôn tin em làm được — hãy xem lại video Trạm 0, đọc Sổ tay bí kíp rồi bấm Làm lại phiếu để bứt phá nha! Cô chờ tin vui từ em 💖”';
+      }
+
+      document.getElementById('certBannerTitle').textContent = bannerTitle;
+      document.getElementById('certSubGreeting').textContent = subGreeting;
+      document.getElementById('certStudentName').textContent = studentName;
+      document.getElementById('certStudentClass').textContent = `Lớp: ${studentClass} • Môn Khoa học tự nhiên 6`;
+      document.getElementById('certRankTitle').textContent = rankTitle;
+      document.getElementById('certScore').textContent = `${formatScoreVN(total)} / 10,0 điểm`;
+      document.getElementById('certCorrectCount').textContent = `${correctCount} / 20`;
+      document.getElementById('certTime').textContent = timeStr;
+      document.getElementById('certDate').textContent = dateStr;
+      document.getElementById('certTeacherMsg').textContent = teacherMsg;
+
+      window.latestCertData = {
+        bannerTitle,
+        subGreeting,
+        studentName,
+        studentClass,
+        rankTitle,
+        score: `${formatScoreVN(total)} / 10,0 điểm`,
+        correctCount: `${correctCount} / 20`,
+        timeStr,
+        dateStr,
+        teacherMsg
+      };
+
+      // Tổng hợp chi tiết bài làm để gửi tự động về Google Sheets qua Apps Script
+      const detailP1 = mcqAnswers
+        .map((ans, i) => `C${i + 1}:${ans === null ? '-' : ['A', 'B', 'C', 'D'][ans]}${ans === mcqData[i].correct ? '✓' : '✗'}`)
+        .join(' | ');
+      const detailP2 = blankKey
+        .map((k, i) => {
+          const v = document.getElementById(`blank-${i}`).value || '-';
+          return `(${i + 1})${v}${v === k ? '✓' : '✗'}`;
+        })
+        .join(' | ');
+      const detailP3 = tfAnswers
+        .map((ans, i) => `Ý${i + 1}:${ans === null ? '-' : (ans ? 'Đ' : 'S')}${ans === tfData[i].correct ? '✓' : '✗'}`)
+        .join(' | ');
+      const detailP4 = matchPairs
+        .map(p => `${p.id}→${userMatches[p.id] || '-'}${userMatches[p.id] === p.id ? '✓' : '✗'}`)
+        .join(' | ');
+
+      window.latestSubmissionPayload = {
+        studentName,
+        studentClass,
+        scoreP1: s1,
+        scoreP2: s2,
+        scoreP3: s3,
+        scoreP4: s4,
+        totalScore: total,
+        correctCount: `${correctCount} / 20`,
+        timeSpent: timeStr,
+        rankTitle,
+        detailP1,
+        detailP2,
+        detailP3,
+        detailP4
+      };
+      sendResultToGoogleSheet(window.latestSubmissionPayload);
+
+      const resSec = document.getElementById('resultSection');
+      resSec.classList.remove('hidden');
+      resSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      sfx.success();
+      launchConfetti();
+      if (!autoSubmitted) {
+        showToast(`🎉 Chúc mừng ${studentName} đạt ${formatScoreVN(total)} / 10,0 điểm!`, 'success');
+      }
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', () => {
+      const nameInput = document.getElementById('studentName');
+      const classSelect = document.getElementById('studentClass');
+
+      if (!nameInput.value.trim()) {
+        sfx.warn();
+        showToast('📝 Em nhớ nhập Họ và tên trước khi nộp bài nhé!', 'warn');
+        nameInput.focus();
+        nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      if (!classSelect.value) {
+        sfx.warn();
+        showToast('🏫 Em hãy chọn Lớp (6/1, 6/2, 6/8, 6A1 hoặc 6T2) trước khi nộp bài nhé!', 'warn');
+        classSelect.focus();
+        classSelect.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      gradeWorksheet(false);
+    });
+
+    /*************************************************************************
+     * 11. LÀM LẠI PHIẾU
+     *************************************************************************/
+    document.getElementById('resetAllBtn').addEventListener('click', () => {
+      sfx.click();
+      isSubmitted = false;
+      resetTimer();
+
+      mcqAnswers.fill(null);
+      renderMCQ();
+
+      initBlankSelects();
+      document.getElementById('blankFeedback').classList.add('hidden');
+
+      tfAnswers.fill(null);
+      renderTF();
+
+      userMatches = {};
+      selectedLeftId = null;
+      document.getElementById('matchFeedback').classList.add('hidden');
+      renderMatchColumns();
+
+      document.getElementById('resultSection').classList.add('hidden');
+      document.getElementById('syncStatusBox').classList.add('hidden');
+      window.latestSubmissionPayload = null;
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('🔄 Đã làm mới phiếu học tập. Em bắt đầu lại nhé!', 'info');
+    });
+
+    /*************************************************************************
+     * 12. IN / LƯU PDF & TẢI ẢNH THIỆP KHEN (PNG - HTML5 CANVAS THUẦN)
+     *************************************************************************/
+    document.getElementById('printCertBtn').addEventListener('click', () => {
+      sfx.click();
+      window.print();
+    });
+
+    document.getElementById('downloadPngBtn').addEventListener('click', () => {
+      sfx.click();
+      const data = window.latestCertData;
+      if (!data) return;
+
+      const canvas = document.getElementById('certExportCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width;
+      const H = canvas.height;
+
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, '#fffdf7');
+      grad.addColorStop(0.5, '#f0fdf7');
+      grad.addColorStop(1, '#fdf2f8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(24, 24, W - 48, H - 48);
+      ctx.strokeStyle = '#a7f3d0';
+      ctx.lineWidth = 5;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.fillStyle = '#fbbf24';
+      roundRect(ctx, W / 2 - 280, 70, 560, 56, 28, true, false);
+      ctx.fillStyle = '#78350f';
+      ctx.font = 'bold 26px "Baloo 2", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(data.bannerTitle || '🏆 THƯ KHEN THÀNH TÍCH HỌC TẬP 🏆', W / 2, 107);
+
+      ctx.fillStyle = '#0d9488';
+      ctx.font = 'bold 22px "Quicksand", sans-serif';
+      ctx.fillText((data.subGreeting || 'CHÚC MỪNG HỌC SINH').toUpperCase(), W / 2, 178);
+
+      ctx.fillStyle = '#047857';
+      ctx.font = 'bold 56px "Baloo 2", sans-serif';
+      ctx.fillText(data.studentName, W / 2, 244);
+
+      ctx.fillStyle = '#475569';
+      ctx.font = 'bold 24px "Quicksand", sans-serif';
+      ctx.fillText(`Lớp: ${data.studentClass}  •  Môn Khoa học tự nhiên 6`, W / 2, 286);
+
+      const badgeGrad = ctx.createLinearGradient(W / 2 - 240, 318, W / 2 + 240, 378);
+      badgeGrad.addColorStop(0, '#ec4899');
+      badgeGrad.addColorStop(1, '#a855f7');
+      ctx.fillStyle = badgeGrad;
+      roundRect(ctx, W / 2 - 240, 318, 480, 60, 22, true, false);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 28px "Baloo 2", sans-serif';
+      ctx.fillText(`🎖️ Danh hiệu: ${data.rankTitle}`, W / 2, 358);
+
+      // 4 cột thông số
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#a7f3d0';
+      ctx.lineWidth = 4;
+      roundRect(ctx, 110, 410, W - 220, 112, 24, true, true);
+
+      const cols = [
+        { label: 'Tổng điểm', val: data.score, color: '#059669', x: 255 },
+        { label: 'Số ý đúng', val: data.correctCount, color: '#0284c7', x: 495 },
+        { label: 'Thời gian', val: data.timeStr, color: '#d97706', x: 715 },
+        { label: 'Ngày làm bài', val: data.dateStr, color: '#7e22ce', x: 945 }
+      ];
+      cols.forEach(c => {
+        ctx.fillStyle = '#64748b';
+        ctx.font = 'bold 19px "Quicksand", sans-serif';
+        ctx.fillText(c.label, c.x, 448);
+        ctx.fillStyle = c.color;
+        ctx.font = 'bold 28px "Baloo 2", sans-serif';
+        ctx.fillText(c.val, c.x, 494);
+      });
+
+      // Lời nhắn khen ngợi / động viên của giáo viên
+      ctx.fillStyle = '#fffbeb';
+      ctx.strokeStyle = '#fde68a';
+      ctx.lineWidth = 3;
+      roundRect(ctx, 110, 542, W - 220, 122, 20, true, true);
+      ctx.fillStyle = '#334155';
+      ctx.font = 'italic bold 19px "Quicksand", sans-serif';
+      wrapCanvasText(ctx, data.teacherMsg, W / 2, 578, W - 270, 27);
+
+      // Chữ ký & Con dấu
+      ctx.fillStyle = '#64748b';
+      ctx.font = 'bold 20px "Quicksand", sans-serif';
+      ctx.fillText('Giáo viên bộ môn KHTN 6', 350, 725);
+      ctx.fillStyle = '#0f766e';
+      ctx.font = 'bold 28px "Baloo 2", sans-serif';
+      ctx.fillText('Cô Chu Thị Hồng Hạnh 💚', 350, 766);
+
+      ctx.save();
+      ctx.translate(W - 320, 735);
+      ctx.rotate(-0.18);
+      ctx.beginPath();
+      ctx.arc(0, 0, 62, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff1f2';
+      ctx.fill();
+      ctx.setLineDash([7, 5]);
+      ctx.strokeStyle = '#fb7185';
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#e11d48';
+      ctx.font = 'bold 14px "Quicksand", sans-serif';
+      ctx.fillText('HOÀN THÀNH', 0, -20);
+      ctx.font = '22px sans-serif';
+      ctx.fillText('⭐', 0, 7);
+      ctx.font = 'bold 13px "Quicksand", sans-serif';
+      ctx.fillText('PHIẾU KHTN 6', 0, 30);
+      ctx.restore();
+
+      const link = document.createElement('a');
+      const safeName = data.studentName.replace(/[^a-zA-Z0-9\u00C0-\u1EF9]/g, '_');
+      link.download = `Thiep_Khen_Virus_KHTN6_${safeName}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('🖼️ Đã tải ảnh Thiệp khen (PNG) thành công!', 'success');
+    });
+
+    function roundRect(ctx, x, y, width, height, radius, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = text.split(' ');
+      let line = '';
+      let currY = y;
+      for (let n = 0; n < words.length; n++) {
+        const testLine = line + words[n] + ' ';
+        if (ctx.measureText(testLine).width > maxWidth && n > 0) {
+          ctx.fillText(line.trim(), x, currY);
+          line = words[n] + ' ';
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      ctx.fillText(line.trim(), x, currY);
+    }
+
+    /*************************************************************************
+     * 13. PHÁO GIẤY CONFETTI
+     *************************************************************************/
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#34d399', '#fbbf24', '#f472b6', '#a78bfa', '#38bdf8', '#fb923c'];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * -canvas.height * 0.5,
+        w: 8 + Math.random() * 8,
+        h: 6 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 170) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+
+    /*************************************************************************
+     * 14. KHỞI TẠO TOÀN BỘ PHIẾU HỌC TẬP KHI TẢI TRANG
+     *************************************************************************/
+    window.onload = function () {
+      renderMCQ();
+      initBlankSelects();
+      renderTF();
+      renderMatchColumns();
+      updateTimerUI();
+      updateProgress();
+    };
+  </script>
+</body>
+</html>
